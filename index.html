@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>선율 우체통 | 마음 처방전</title>
+    <style>
+        :root {
+            --main-color: #620436; /* 보이센베리 */
+            --point-color: #FFD700; /* 골드 */
+            --bg-color: #FFFDF9;
+        }
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg-color);
+            font-family: 'Pretendard', sans-serif;
+            color: #333;
+        }
+        .container {
+            width: 90%;
+            max-width: 400px;
+            background: white;
+            padding: 40px 20px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(98, 4, 54, 0.08);
+            text-align: center;
+        }
+        h1 { color: var(--main-color); font-size: 1.5rem; margin-bottom: 8px; }
+        .subtitle { color: #888; font-size: 0.9rem; margin-bottom: 25px; line-height: 1.5; }
+        
+        .category-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .cate-btn {
+            padding: 14px;
+            border: 1px solid #eee;
+            background: #fff;
+            color: var(--main-color);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .cate-btn:hover { border-color: var(--main-color); background: #fdfafb; }
+
+        #prescription {
+            display: none;
+            background: #fdfafb;
+            padding: 25px 20px;
+            border-radius: 20px;
+            margin-top: 10px;
+            border-bottom: 4px solid var(--point-color);
+            animation: slideUp 0.5s ease-out;
+        }
+        .song-title { color: var(--main-color); font-weight: bold; font-size: 1.1rem; margin-bottom: 12px; }
+        .lyrics { font-style: italic; color: #555; line-height: 1.6; font-size: 0.95rem; word-break: keep-all; }
+
+        @keyframes slideUp { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📮 선율 우체통</h1>
+    <p class="subtitle">오늘 당신의 마음은 어떤가요?<br>당신을 닮은 노래 하나, 마음을 담은 가사 한 줄을 보내드려요.</p>
+    
+    <div class="category-group">
+        <button class="cate-btn" onclick="getMusic('study')">📚 학업과 진로</button>
+        <button class="cate-btn" onclick="getMusic('love')">💌 사랑과 이별</button>
+        <button class="cate-btn" onclick="getMusic('social')">🤝 인간관계</button>
+        <button class="cate-btn" onclick="getMusic('tired')">☕ 지친 하루</button>
+    </div>
+
+    <div id="prescription">
+        <div class="song-title" id="song-name"></div>
+        <div class="lyrics" id="song-lyrics"></div>
+    </div>
+</div>
+
+<script>
+    const musicData = {
+        study: [
+            { title: "윤상 - 달리기", lyrics: "단 한 가지 약속은 틀림없이 끝이 있다는 것. 끝난 뒤엔 지겨울 만큼 오랫동안 쉴 수 있다는 것" },
+            { title: "조이 - 안녕 (Hello)", lyrics: "외로운 날들이여 모두 다 안녕, 내 마음속의 눈물들도 이제는 안녕" },
+            { title: "페퍼톤스 - 행운을 빌어요", lyrics: "행운을 빌어요 빛나기 시작한 별 세차게 부는 바람" }
+        ],
+        love: [
+            { title: "유재하 - 사랑하기 때문에", lyrics: "다시 돌아온 그대 위해 내 모든 것 다 드릴게요. 우리 이대로 영원히" },
+            { title: "권진아 - 운이 좋았지", lyrics: "이젠 웃어 보일게. 긴 터널이 다 지나가고 단단한 마음을 갖게 됐으니" },
+            { title: "데이식스 - 예뻤어", lyrics: "날 바라봐 주던 그 눈빛, 날 불러주던 그 목소리, 다 예뻤어" }
+        ],
+        social: [
+            { title: "아이유 - 마음", lyrics: "툭 웃음이 터지면 그건 너" },
+            { title: "짙은 - 잘 지내자, 우리", lyrics: "그때까지 잘 지내자 우리" },
+            { title: "스탠딩 에그 - 오래된 노래", lyrics: "운명처럼 아니면 우연처럼" }
+        ],
+        tired: [
+            { title: "이하이 - 한숨", lyrics: "숨이 벅차올라도 괜찮아요. 아무도 그댈 탓하지 않아." },
+            { title: "옥상달빛 - 수고했어 오늘도", lyrics: "수고했어 오늘도. 아무도 너의 슬픔에 관심 없대도 난 늘 응원해." },
+            { title: "김윤아 - Going Home", lyrics: "내일은 정말 좋은 일이 너에게 생기면 좋겠어. 너에겐 자격이 있으니까." }
+        ]
+    };
+
+    function getMusic(category) {
+        const area = document.getElementById('prescription');
+        const nameDisplay = document.getElementById('song-name');
+        const lyricsDisplay = document.getElementById('song-lyrics');
+        
+        const list = musicData[category];
+        const random = list[Math.floor(Math.random() * list.length)];
+
+        nameDisplay.innerText = "🎵 " + random.title;
+        lyricsDisplay.innerText = `"${random.lyrics}"`;
+        area.style.display = "block";
+    }
+</script>
+</body>
+</html>
